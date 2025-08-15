@@ -9,7 +9,7 @@ def create_app():
     from .auth import auth
 
     app.register_blueprint(views, url_prefix="/")
-    #prefix is added to the url when accessing the website route
+    #prefix is added to the url when accessing the website routes
     app.register_blueprint(auth, url_prefix="/")
 
     return app
