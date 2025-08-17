@@ -3,4 +3,5 @@ from Website import create_app
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True) #runs the web server
+    #runs the web server
+    app.run(debug=True)

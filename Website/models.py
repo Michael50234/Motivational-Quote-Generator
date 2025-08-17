@@ -18,5 +18,5 @@ class User(db.Model, UserMixin):
     first_name = db.Column(db.String(150))
     #create a relationship between a user and all their notes
     #everytime we create a note add the note id into this
-    notes = db.relationship('Note')
+    notes = db.relationship('Saved_Quotes')
 
