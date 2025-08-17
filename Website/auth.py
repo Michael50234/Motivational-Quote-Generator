@@ -25,7 +25,7 @@ def login():
             flash("Email does not exist", category="error")
 
     #you can pass variables into the template that you can use in it
-    return render_template("login.html", boolean=True)
+    return render_template("login.html", user=current_user)
 
 @auth.route('/logout')
 #decorator makes it so that logout() does not work unless user is logged in (ie. function will not run unless user is logged in)
@@ -63,10 +63,10 @@ def sign_up():
                 db.session.add(new_user)
                 db.session.commit()
                 flash("Account Created.", category="success")
-                login_user(user, remember=True)
+                login_user(new_user, remember=True)
                 # redirct user to home page
                 return redirect(url_for('views.home'))
             else:
                 flash("Email already exists", category="error")
-    return render_template("sign_up.html")
+    return render_template("sign_up.html", user=current_user)
 
