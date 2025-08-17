@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, flash, redirect, url_for
 from .models import User
 from werkzeug.security import generate_password_hash, check_password_hash
 from . import db
+from flask_login import login_user, login_required, logout_user, current_user
 
 auth = Blueprint('auth', __name__)
 
@@ -16,6 +17,7 @@ def login():
         if user:
             if check_password_hash(user.password, password):
                 flash("Log in successful.", category="success")
+                login_user(user, remember=True)
                 return redirect(url_for('views.home'))
             else:
                 flash("Password and username do not match", category="error")
@@ -26,8 +28,11 @@ def login():
     return render_template("login.html", boolean=True)
 
 @auth.route('/logout')
+#decorator makes it so that logout() does not work unless user is logged in (ie. function will not run unless user is logged in)
+@login_required
 def logout():
-    return "<p>logout<p>"
+    logout_user()
+    return redirect(url_for('auth.login'))
 
 @auth.route('/sign-up', methods=['Get', 'Post'])
 def sign_up():
@@ -58,6 +63,7 @@ def sign_up():
                 db.session.add(new_user)
                 db.session.commit()
                 flash("Account Created.", category="success")
+                login_user(user, remember=True)
                 # redirct user to home page
                 return redirect(url_for('views.home'))
             else:
