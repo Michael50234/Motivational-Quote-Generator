@@ -1,16 +1,18 @@
 {% extends "base.html" %}{% block title %}Home{% endblock %}}
 
 {% block content %}
-<h1 align="center">Quotes</h1>
+<br>
+<h1 class="d-flex justify-content-center">Quotes</h1>
 <ul class="list-group list-group-flush" id="notes">
     {% for quote in user.quotes %}
-    <li class="list-group-item">{{quote.data}}
+    <li class="list-group-item border rounded">{{quote.data}}
         <button type="button" class="close" onClick="deleteQuote('{{ quote.id }}')">
             <span aria-hidden="true">&times;</span>
         </button>
     </li>
     {% endfor %}
 </ul>
+<br>
 <form method="POST">
     <textarea name="quote" id="note" class="form-control"></textarea>
     <br/>

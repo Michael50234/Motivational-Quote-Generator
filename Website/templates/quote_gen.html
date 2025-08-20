@@ -1,16 +1,19 @@
 {% extends "base.html" %}{% block title %}Quote Generator{% endblock %}}
 
 {% block content%}
-<h1 align="center">Quote Generator</h1>
-<div style="text-align: center;">
-    <img src="https://th.bing.com/th/id/OIP.9j0kj9e2UhR1jB6q-9MviAHaEt?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Books">
-</div>
-<div style="width: 200px; margin: 0 auto; justify-content: center;">
-    <br>
-    <p id="quote"></p>
-    <div style="display: flex; justify-content: center; gap: 10px;">
-        <button type="button" class="btn btn-primary" id=delete onClick="generateQuote()">Generate Quote</button>
-        <button type="button" class="btn btn-primary" id=save onClick="saveQuote()">Save</button>
+<br>
+<div class="card d-flex justify-content-center">
+    <div class="card-header d-flex justify-content-center">
+        <h1>Quote Generator</h1>
+    </div>
+    <div class="card-body" align="center">
+        <div class="d-flex justify-content-center align-items-center" style="height: 500px; width: 500px;">
+            <h2 id="quote" style="font-family: Dancing Script; font-size: 40px;">Generate a Quote!</h2>
+        </div>
+        <div>
+            <button type="button" class="btn btn-primary" id=delete onClick="generateQuote()">Generate Quote</button>
+            <button type="button" class="btn btn-primary" id=save onClick="saveQuote()">Save</button>
+        </div>
     </div>
 </div>
 {% endblock %}

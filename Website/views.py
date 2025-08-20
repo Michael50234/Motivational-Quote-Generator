@@ -57,7 +57,6 @@ def quote_generator():
 def save_generated_quote():
     generated_quote = json.loads(request.data)
     new_quote = Saved_Quote(user_id=current_user.id, data=generated_quote)
-    print(new_quote.data)
     db.session.add(new_quote)
     db.session.commit()
 
